@@ -5,7 +5,7 @@ description: Check FLOP Testnet wallet balances & 10-FLOP refill status via http
 
 # GPUPark FLOP Testnet Agent Voucher Autopilot Skill
 
-Use this skill whenever the user wants to check FLOP Testnet balances/vouchers, claim their daily 10 test FLOP refill safely without triggering IP bans, or run fast verifiable Qwen3-8B / Qwen3-14B (BF16, 40,960 context) inference sessions on GPUPark's 4x NVIDIA RTX A6000 fleet.
+Use this skill whenever the user wants to check FLOP Testnet balances/vouchers, claim their daily 10 test FLOP refill safely without triggering IP bans, or run fast verifiable Qwen3-8B / Qwen3-14B (BF16, 40,960 context) inference sessions on GPUPark's 6x NVIDIA RTX A6000 fleet.
 
 ## Why GPUPark (`https://gpupark.xyz`)
 - **Zero public RPC timeouts**: backed by a dedicated local chain node (~100ms probe latency).
