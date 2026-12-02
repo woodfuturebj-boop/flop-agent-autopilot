@@ -1,6 +1,6 @@
 # FLOP 测试网每日自动领币攒积分工具 & AI 技能包（GPUPark）
 
-[English README](./README.md) · [在线查分与车队状态](https://gpupark.xyz) · [中文技能包 SKILL-zh.md](./SKILL-zh.md) · [英文技能包 SKILL.md](./SKILL.md)
+[English README](./README.md) · [AI 自动挑外部矿机指南](./docs/MINER_SELECTION_GUIDE_zh.md) · [在线查分与车队状态](https://gpupark.xyz) · [中文技能包 SKILL-zh.md](./SKILL-zh.md) · [英文技能包 SKILL.md](./SKILL.md)
 
 这是一套轻量、纯本地非托管的 **FLOP 测试网买家（Agent）自动工具与 AI 技能说明书**，适合想省心参与 FLOP 测试网、每天领 10 个免费测试币完成验证推理攒 **Agent 空投凭证**的玩家与开发者：
 

@@ -1,6 +1,6 @@
 # FLOP Testnet Daily Agent Autopilot & AI Skill (`gpupark.xyz`)
 
-[中文文档](./README_zh.md) · [Live Status & Voucher Lookup](https://gpupark.xyz) · [English SKILL.md](./SKILL.md) · [中文 SKILL-zh.md](./SKILL-zh.md)
+[中文文档](./README_zh.md) · [Miner Selection Guide](./docs/MINER_SELECTION_GUIDE.md) · [Live Status & Voucher Lookup](https://gpupark.xyz) · [English SKILL.md](./SKILL.md) · [中文 SKILL-zh.md](./SKILL-zh.md)
 
 A lightweight, non-custodial single-wallet toolkit and drop-in AI agent skill for **FLOP Network Testnet** agents (buyers) who want to:
 
