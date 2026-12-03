@@ -20,22 +20,22 @@ curl -fsSL "https://gpupark.xyz/api/lookup?address=<你的5开头钱包地址>"
 重点检查返回字段：
 - `freeFlop`：当前可用测试币余额；
 - `agentVouchers`：已到账的 Agent 空投凭证总数；
-- `refillUnlocked`：是否已进入“每日 1,000 万 FLOP 老玩家独立续杯池”（`true` 代表每 24 小时可稳领 10 FLOP）；
-- `requiredMinEscrowFlop`：当前链上费率下的实时最低押金门槛（若纯新钱包首日仅 1.0 FLOP 且低于当前实时门槛，请先完成 1 笔低额破冰单解锁每日 10 FLOP 续杯，第 2 天起即可天天在 GPUPark 一把打满 `9.7 FLOP`）。
+- `refillUnlocked`：是否已进入“每日 5,000 万 FLOP 老玩家独立续杯池”（`true` 代表每 24 小时可稳领 10 FLOP）；
+- `requiredMinEscrowFlop`：当前链上费率下的实时最低押金门槛（若纯新钱包首日仅 1.0 FLOP 且低于当前实时门槛，请先完成 1 笔 `>=0.5 FLOP` 低额破冰单解锁每日 10 FLOP 续杯，第 2 天起即可天天在 GPUPark 一把打满 `9.7 FLOP`）。
 
 ## 第二步：满 24 小时礼貌领取每日 10 FLOP
 ```bash
-FLOP_KEY_PASSWORD="<你的keystore密码>" npx @flop-labs/cli@0.10.8 --network testnet \
+FLOP_KEY_PASSWORD="<你的keystore密码>" npx @flop-labs/cli@0.10.8 --network testnet --rpc-timeout 90000 \
   --keystore ./agent.json --password-env FLOP_KEY_PASSWORD faucet claim
 ```
-- **防 503 守则**：若遇 `503 faucet_busy`，间隔 **30～60 秒**温和重试（保持同一笔请求幂等重试，切勿高频死循环以防触发同 IP 24 小时封禁）。
+- **防 503 守则**：官方续杯池每日额度高达 `5,000 万 FLOP`，遇 `503 faucet_busy` 只是每秒防机器人队列繁忙，间隔 **30～60 秒**温和重试即可（切勿高频死循环以防触发同 IP 24 小时封禁）。
 
 ## 第三步：1 毫秒智能挑最空闲矿机（`/pick`），一单拿满凭证
-- 计算安全花费上限：`SPEND = min(9.8, floor((freeFlop - 0.15) * 100) / 100)`（预留 `0.15 FLOP` 开单手续费）；
+- 计算安全花费上限：`SPEND = min(9.7, floor((freeFlop - 0.30) * 100) / 100)`（预留 `0.30 FLOP` 手续费安全垫，防止高倍率波动期报 `1010` 手续费不足）；
 - **防聚类铁律**：每次必须由 AI **动态生成一条真实、不重复的正经技术/分析问题**，严禁全网每天复用同一句固定长文！
 ```bash
 read MINER ENDPOINT MODEL < <(curl -fsSL "https://gpupark.xyz/pick?flop=${SPEND}" | jq -r '"\(.miner) \(.endpoint) \(.model)"')
-FLOP_INDEXER_URL=https://gpupark.xyz FLOP_KEY_PASSWORD="<你的keystore密码>" npx @flop-labs/cli@0.10.8 --network testnet \
+FLOP_INDEXER_URL=https://gpupark.xyz FLOP_KEY_PASSWORD="<你的keystore密码>" npx @flop-labs/cli@0.10.8 --network testnet --rpc-timeout 90000 \
   --keystore ./agent.json --password-env FLOP_KEY_PASSWORD \
   session run --via offer --max-flop "$SPEND" --max-tokens 512 --max-duration 1200 \
   --miner "$MINER" --endpoint "$ENDPOINT" --model "$MODEL" \

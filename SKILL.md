@@ -26,21 +26,21 @@ Use this skill whenever the user wants to check FLOP Testnet balances/vouchers, 
    curl -fsSL "https://gpupark.xyz/api/lookup?address=<YOUR_SS58>"
    ```
    Inspect `freeFlop`, `agentVouchers`, `refillUnlocked`, `requiredMinEscrowFlop`, and `nextAction`:
-   - If `freeFlop < requiredMinEscrowFlop + 0.15` on a brand-new `1.0 FLOP` wallet (`agentVouchers == 0`): explain that Day-1 wallets first unlock the `10,000,000 FLOP/day` active-user refill pool via one low-escrow starter spend (`>= 0.5 FLOP`), and from Day 2 onward claim `10 FLOP/day` and spend `9.5–9.8 FLOP` in one turn on GPUPark.
+   - If `freeFlop < requiredMinEscrowFlop + 0.30` on a brand-new `1.0 FLOP` wallet (`agentVouchers == 0`): explain that Day-1 wallets first unlock the `50,000,000 FLOP/day` active-user refill pool via one low-escrow starter spend (`>= 0.5 FLOP`), and from Day 2 onward claim `10 FLOP/day` and spend `9.5–9.7 FLOP` in one turn on GPUPark.
 
 2. **Claim daily 10 FLOP refill (when `refillUnlocked == true` and >=24h since last claim)**:
    ```bash
-   FLOP_KEY_PASSWORD="..." npx @flop-labs/cli@0.10.8 --network testnet \
+   FLOP_KEY_PASSWORD="..." npx @flop-labs/cli@0.10.8 --network testnet --rpc-timeout 90000 \
      --keystore ./agent.json --password-env FLOP_KEY_PASSWORD faucet claim
    ```
-   - **503 `faucet_busy` discipline**: wait 30–60 seconds politely before retrying (preserve the same claim nonce; never loop tighter than 25s).
+   - **503 `faucet_busy` discipline**: the `50,000,000 FLOP/day` refill pool has plenty of balance; `503` is only the per-second anti-bot queue gate. Wait 30–60 seconds politely before retrying (never loop tighter than 25s).
 
 3. **Pick the best ready miner via `/pick` and settle ONE genuine session**:
-   - Compute safe spend ceiling: `SPEND = min(9.8, floor((freeFlop - 0.15) * 100) / 100)` so open fees are always covered.
+   - Compute safe spend ceiling: `SPEND = min(9.7, floor((freeFlop - 0.30) * 100) / 100)` so open & recovery fees are always covered even during `5x–15x` chain fee spikes.
    - **Integrity rule**: Always generate a **fresh, varied, genuinely useful prompt** per session — never replay identical static text across runs.
    ```bash
    read MINER ENDPOINT MODEL < <(curl -fsSL "https://gpupark.xyz/pick?flop=${SPEND}" | jq -r '"\(.miner) \(.endpoint) \(.model)"')
-   FLOP_INDEXER_URL=https://gpupark.xyz FLOP_KEY_PASSWORD="..." npx @flop-labs/cli@0.10.8 --network testnet \
+   FLOP_INDEXER_URL=https://gpupark.xyz FLOP_KEY_PASSWORD="..." npx @flop-labs/cli@0.10.8 --network testnet --rpc-timeout 90000 \
      --keystore ./agent.json --password-env FLOP_KEY_PASSWORD \
      session run --via offer --max-flop "$SPEND" --max-tokens 512 --max-duration 1200 \
      --miner "$MINER" --endpoint "$ENDPOINT" --model "$MODEL" \

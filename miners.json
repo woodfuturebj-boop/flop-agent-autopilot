@@ -1,0 +1,184 @@
+{
+  "network": "testnet",
+  "operator": "woodfuture",
+  "indexer_url": "https://gpupark.xyz",
+  "updated_at": "2026-12-03T10:18:40Z",
+  "miners": [
+    {
+      "name": "m1",
+      "miner": "5GBQprVr96DcS4jjD2GtvXNSkCHJn7RX69AUqcJwWKG9ezeF",
+      "endpoint": "https://m1.gpupark.xyz",
+      "model": "qwen/qwen3-8b",
+      "model_hash": "0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m2",
+      "miner": "5CDDawi7y348TyNhwZxzi8NaKt1xw8B8fAcGZT1K2QUMAKkG",
+      "endpoint": "https://m2.gpupark.xyz",
+      "model": "qwen/qwen3-8b",
+      "model_hash": "0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m3",
+      "miner": "5Eyat11Hyra77gR8GL3CJ2dBbiC4VYT9kFr5S9uaPbXwTeH7",
+      "endpoint": "https://m3.gpupark.xyz",
+      "model": "qwen/qwen3-8b",
+      "model_hash": "0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m4",
+      "miner": "5Gx2uytKtjeYT7bLofs1LJCJZgHL5MPLpNJdLELEbFDeSXZn",
+      "endpoint": "https://m4.gpupark.xyz",
+      "model": "qwen/qwen3-14b",
+      "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m5",
+      "miner": "5CAHp3N3nehdx5ZD5Z2FQpFWFRiaLWAe9SdWFqcCa5dML2SZ",
+      "endpoint": "https://m5.gpupark.xyz",
+      "model": "qwen/qwen3-14b",
+      "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA L40S (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m6",
+      "miner": "5ESBP73JpWc1Dov2UusTgNWp285qYP9rdqN6spe7dmp7k5Z1",
+      "endpoint": "https://m6.gpupark.xyz",
+      "model": "qwen/qwen3-8b",
+      "model_hash": "0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m7",
+      "miner": "5EFaK3QBnFGuhXQv5NyUfYaPjvQt7rxzdEBptUQWK8cFsQvS",
+      "endpoint": "https://m7.gpupark.xyz",
+      "model": "qwen/qwen3-8b",
+      "model_hash": "0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m8",
+      "miner": "5Cr9TeepjXctpUabTFtWXrFSsqK8dk8vf9d2mS5V4xVpTHJG",
+      "endpoint": "https://m8.gpupark.xyz",
+      "model": "qwen/qwen3-14b",
+      "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m9",
+      "miner": "5GHUaEq1qtJN9SBef7ajFPUGyxNDQK4jQRGQ2GYHhdBGGsKx",
+      "endpoint": "https://m9.gpupark.xyz",
+      "model": "qwen/qwen3-14b",
+      "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA L40S (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m10",
+      "miner": "5EboaiQZtiyqnK4XpLJ2dFcRv4Nm7RD5PpXdwSmthogZEgMi",
+      "endpoint": "https://m10.gpupark.xyz",
+      "model": "qwen/qwen3-14b",
+      "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA L40S (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m11",
+      "miner": "5CRi7dEefM5QmqWz6K4mmgkHTYaiv9HzR2w5cWoP2CtUMw6m",
+      "endpoint": "https://m11.gpupark.xyz",
+      "model": "qwen/qwen3-14b",
+      "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA L40S (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m12",
+      "miner": "5F546uWuGeFDivhYxwSKqP6z6q2wRhH37Fmz3y5YHMyVLYBS",
+      "endpoint": "https://m12.gpupark.xyz",
+      "model": "qwen/qwen3-14b",
+      "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA L40S (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m13",
+      "miner": "5DbxDMrDBR7vCwJfZmrxHCGkXbggfq1xBjFRjr6KCejQCYsh",
+      "endpoint": "https://m13.gpupark.xyz",
+      "model": "qwen/qwen3-14b",
+      "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA L40S (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m14",
+      "miner": "5DvGRrg2k1AZXikpAkWamfMevJtWbU4tEuDbKgoNeBL8CPEy",
+      "endpoint": "https://m14.gpupark.xyz",
+      "model": "qwen/qwen3-14b",
+      "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA L40S (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m15",
+      "miner": "5Ev64LLQbtRJfxu4fHANdB7vSKy9AxSrkA7j9JqMKASvLDLv",
+      "endpoint": "https://m15.gpupark.xyz",
+      "model": "qwen/qwen3-14b",
+      "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA L40S (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    },
+    {
+      "name": "m16",
+      "miner": "5EUb4j7icPGg3HQhkmVSEno78kBUC5UZBPi6j5LPxtwJbW8s",
+      "endpoint": "https://m16.gpupark.xyz",
+      "model": "qwen/qwen3-14b",
+      "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "precision": "BF16",
+      "gpu": "1x NVIDIA L40S (48 GB)",
+      "context_length": 40960,
+      "offer_only": false
+    }
+  ]
+}
