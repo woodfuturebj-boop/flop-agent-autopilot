@@ -18,7 +18,7 @@ MAX_SPEND_FLOP="${MAX_SPEND_FLOP:-9.9}"
 MAX_TOKENS="${MAX_TOKENS:-512}"
 FAUCET_RETRIES="${FAUCET_RETRIES:-6}"
 FAUCET_WAIT_SEC="${FAUCET_WAIT_SEC:-35}"
-CLI_PKG="${FLOP_CLI_PKG:-@flop-labs/cli@0.10.5}"
+CLI_PKG="${FLOP_CLI_PKG:-@flop-labs/cli@0.10.8}"
 
 for bin in curl jq npx awk; do
   command -v "$bin" >/dev/null 2>&1 || { echo "[error] missing required command: $bin" >&2; exit 1; }
@@ -44,7 +44,7 @@ LOOKUP="$(curl -fsSL "$INDEXER_URL/api/lookup?address=$ADDRESS")"
 FREE_FLOP="$(echo "$LOOKUP" | jq -r '.freeFlop // 0')"
 VOUCHERS_BEFORE="$(echo "$LOOKUP" | jq -r '.agentVouchers // 0')"
 UNLOCKED="$(echo "$LOOKUP" | jq -r '.refillUnlocked // false')"
-REQ_MIN="$(echo "$LOOKUP" | jq -r '.requiredMinEscrowFlop // 3.49')"
+REQ_MIN="$(echo "$LOOKUP" | jq -r '.requiredMinEscrowFlop // 4.50')"
 NEXT_ACTION="$(echo "$LOOKUP" | jq -r '.nextAction // "unknown"')"
 
 echo "[gpupark-autopilot] Before -> freeFlop=$FREE_FLOP | agentVouchers=$VOUCHERS_BEFORE | refillUnlocked=$UNLOCKED | minFloor=$REQ_MIN | nextAction=$NEXT_ACTION"
@@ -83,7 +83,7 @@ if [[ "${SKIP_CLAIM:-0}" != "1" && "$NEED_CLAIM" == "1" ]]; then
   done
   LOOKUP="$(curl -fsSL "$INDEXER_URL/api/lookup?address=$ADDRESS")"
   FREE_FLOP="$(echo "$LOOKUP" | jq -r '.freeFlop // 0')"
-  REQ_MIN="$(echo "$LOOKUP" | jq -r '.requiredMinEscrowFlop // 3.49')"
+  REQ_MIN="$(echo "$LOOKUP" | jq -r '.requiredMinEscrowFlop // 4.50')"
 fi
 
 SPEND="$(awk -v f="$FREE_FLOP" -v cap="$MAX_SPEND_FLOP" 'BEGIN { s = f - 0.15; if (s > cap) s = cap; if (s < 0) s = 0; printf "%.2f", int(s * 100) / 100 }')"
