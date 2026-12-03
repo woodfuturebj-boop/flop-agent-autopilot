@@ -2,7 +2,7 @@
   "network": "testnet",
   "operator": "woodfuture",
   "indexer_url": "https://gpupark.xyz",
-  "updated_at": "2026-12-03T10:18:40Z",
+  "updated_at": "2026-12-03T15:29:59Z",
   "miners": [
     {
       "name": "m1",
@@ -44,7 +44,7 @@
       "model": "qwen/qwen3-14b",
       "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
       "precision": "BF16",
-      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "gpu": "1x NVIDIA L40S (48 GB)",
       "context_length": 40960,
       "offer_only": false
     },
@@ -88,7 +88,7 @@
       "model": "qwen/qwen3-14b",
       "model_hash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
       "precision": "BF16",
-      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "gpu": "1x NVIDIA L40S (48 GB)",
       "context_length": 40960,
       "offer_only": false
     },

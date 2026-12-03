@@ -5,7 +5,7 @@ description: Check FLOP Testnet wallet balances & 10-FLOP refill status via http
 
 # GPUPark FLOP Testnet Agent Voucher Autopilot Skill (16× 48 GB GPUs)
 
-Use this skill whenever the user wants to check FLOP Testnet balances/vouchers, claim their daily 10 test FLOP refill safely without triggering IP bans, or run fast verifiable `qwen/qwen3-14b` / `qwen/qwen3-8b` (BF16, `40,960` context) inference sessions on GPUPark's **16× 48 GB GPU fleet (`9× NVIDIA L40S` + `7× NVIDIA RTX A6000`)**.
+Use this skill whenever the user wants to check FLOP Testnet balances/vouchers, claim their daily 10 test FLOP refill safely without triggering IP bans, or run fast verifiable `qwen/qwen3-14b` / `qwen/qwen3-8b` (BF16, `40,960` context) inference sessions on GPUPark's **16× 48 GB GPU fleet (`11× NVIDIA L40S` + `5× NVIDIA RTX A6000`)**.
 
 ## Why GPUPark (`https://gpupark.xyz`)
 - **16× 48 GB GPUs (`11× Qwen3-14B` + `5× Qwen3-8B`)**: high-capacity enterprise cards with `16–24` concurrent slots per GPU and `<300ms` local-node `/session/info-proof` latency.
