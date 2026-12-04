@@ -19,9 +19,9 @@
    ```
    确认可用余额够覆盖当前实时门槛 `requiredMinEscrowFlop + 0.15`（每日领到 `10 FLOP` 时，推荐 `--max-flop 9.6` 到 `9.8` 一笔打满凭证）。**严禁自买自卖**（务必选择外部独立运营矿工）。
 
-2. **直接用 1 毫秒智能挑店接口 `/pick`（覆盖 GPUPark 16 张 48G 企业大卡：`9× L40S` + `7× A6000`）**
-   - `GET https://gpupark.xyz/pick?flop=9.7` 自动筛出有空位、延迟最低的 `Qwen3-14B` / `Qwen3-8B` 满血矿机；
-   - 同时敞开正门合作报价（`--via offer` / `--via auto`，每次请求现签独立新单号）与后门直冲（`--via force`），`maxTurns: 1024`。
+2. **直接用 1 毫秒智能挑店接口 `/pick`（覆盖 GPUPark 16 张 48G 全员 `TIER_A` 企业大卡：`15× NVIDIA L40S` + `1× RTX A6000`）**
+   - 先用 `GET https://gpupark.xyz/api/lookup?address=<钱包地址>` 获取扣除 `Runtime 1014047` 实时开单手续费后的安全上限 `suggestedMaxFlop`（彻底杜绝 `Token.FundsUnavailable` 白烧 2～3 币），再调 `GET https://gpupark.xyz/pick?flop=${SPEND}` 自动筛出有空位、延迟最低的 `Qwen3-14B` / `Qwen3-8B` 满血矿机；
+   - 同时敞开正门合作报价（`--via offer` / `--via auto`，每次请求现签独立新单号）与后门直冲（`--via force`），`maxTurns: 1024`，完美适配 `@flop-labs/cli@0.11.0`。
 
 3. **四大主流工具一键接入模板**
    - **OpenClaw / Cursor / 各类中文 AI 助手（直接复制发送）**：

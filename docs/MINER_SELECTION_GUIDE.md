@@ -6,8 +6,8 @@ When a user instructs an AI coding agent (**Claude Code**, **Codex**, **OpenClaw
 
 1. **`mailbox.testnet.flop.network` has no `endpoint` URL (`venue: null`)** — `flop session run` requires a live verified HTTPS `--endpoint`.
 2. **Offer nonce collisions & `MinerCapacityFullyReserved`** — static cached offers shared across concurrent cron jobs fail on-chain when two buyers submit the same `offer.nonce` or hit a full miner.
-3. **8x–36x chain fee spikes (`registerSessionEvidence`)** — during heavy settlement bursts, fixed-price miners without fuel reserves or dynamic fee protection run out of gas mid-session (`1010 Inability to pay some fees`).
-4. **Browser chat yields `~0.01` voucher/message vs `9.7` vouchers/tx via direct session** — one wallet-direct cooperative session (`--max-flop 9.7`) mints **950× more Agent Vouchers per turn** than typing short messages in web chat, and active wallets now claim from the separate **`10,000,000 FLOP/day` refill pool**.
+3. **Runtime `1014047` `100x–500x` Open-Fee Burns (`Token.FundsUnavailable`, `#2790`)** — since `runtime 1014047`, opening a channel at `200x` costs the buyer `~2.35 FLOP` in extrinsic fees. Passing `--max-flop 9.5` on a `10 FLOP` wallet burns `2.35 FLOP` on a failed open for zero vouchers! Always read `suggestedMaxFlop` from `https://gpupark.xyz/api/lookup?address=<SS58>` first.
+4. **Browser chat & free broker traps** — `broker.testnet.flop.network` free keys earn `0` vouchers, and web chat yields `~0.01` voucher/message vs **`8.0–9.7` vouchers/tx** via one wallet-direct cooperative session (`@flop-labs/cli@0.11.0`), while active wallets claim from the **`50,000,000 FLOP/day` refill pool**.
 
 ---
 

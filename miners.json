@@ -2,7 +2,16 @@
   "network": "testnet",
   "operator": "woodfuture",
   "indexer_url": "https://gpupark.xyz",
-  "updated_at": "2026-12-03T15:29:59Z",
+  "updated_at": "2026-12-04T13:27:37Z",
+  "fleet_summary": {
+    "total_gpus": 16,
+    "gpu_breakdown": "15x NVIDIA L40S (48 GB) + 1x NVIDIA RTX A6000 (48 GB)",
+    "models": [
+      "qwen/qwen3-14b",
+      "qwen/qwen3-8b"
+    ],
+    "tier": "16/16 TIER_A"
+  },
   "miners": [
     {
       "name": "m1",
@@ -22,7 +31,7 @@
       "model": "qwen/qwen3-8b",
       "model_hash": "0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55",
       "precision": "BF16",
-      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "gpu": "1x NVIDIA L40S (48 GB)",
       "context_length": 40960,
       "offer_only": false
     },
@@ -33,7 +42,7 @@
       "model": "qwen/qwen3-8b",
       "model_hash": "0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55",
       "precision": "BF16",
-      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "gpu": "1x NVIDIA L40S (48 GB)",
       "context_length": 40960,
       "offer_only": false
     },
@@ -66,7 +75,7 @@
       "model": "qwen/qwen3-8b",
       "model_hash": "0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55",
       "precision": "BF16",
-      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "gpu": "1x NVIDIA L40S (48 GB)",
       "context_length": 40960,
       "offer_only": false
     },
@@ -77,7 +86,7 @@
       "model": "qwen/qwen3-8b",
       "model_hash": "0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55",
       "precision": "BF16",
-      "gpu": "1x NVIDIA RTX A6000 (48 GB)",
+      "gpu": "1x NVIDIA L40S (48 GB)",
       "context_length": 40960,
       "offer_only": false
     },

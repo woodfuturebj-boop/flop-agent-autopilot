@@ -3,8 +3,8 @@
 # Usage:
 #   FLOP_KEY_PASSWORD="your-password" KEYSTORE_FILE="$PWD/agent.json" ./daily-autopilot.sh
 # Optional env:
-#   MAX_SPEND_FLOP=9.7     # Spend cap per run (default 9.7 FLOP, leaving >=0.30 gas reserve)
-#   GAS_RESERVE_FLOP=0.30  # Fee reserve kept in wallet for open/refund safety (default 0.30 FLOP)
+#   MAX_SPEND_FLOP=9.7     # Spend cap per run (default 9.7 FLOP; auto-reduced when runtime 1014047 feeMultiplier is elevated)
+#   GAS_RESERVE_FLOP=0.30  # Minimum fee reserve floor; script automatically scales reserve to max(GAS_RESERVE_FLOP, feeMultiplier*0.012+0.08)
 #   MAX_TOKENS=512         # Output token cap (default 512)
 #   FAUCET_RETRIES=6       # Polite retries on 503 faucet_busy (default 6)
 #   FAUCET_WAIT_SEC=35     # Wait seconds between faucet retries (default 35, >=25s recommended)
@@ -20,7 +20,7 @@ GAS_RESERVE_FLOP="${GAS_RESERVE_FLOP:-0.30}"
 MAX_TOKENS="${MAX_TOKENS:-512}"
 FAUCET_RETRIES="${FAUCET_RETRIES:-6}"
 FAUCET_WAIT_SEC="${FAUCET_WAIT_SEC:-35}"
-CLI_PKG="${FLOP_CLI_PKG:-@flop-labs/cli@0.10.8}"
+CLI_PKG="${FLOP_CLI_PKG:-@flop-labs/cli@0.11.0}"
 
 for bin in curl jq npx awk; do
   command -v "$bin" >/dev/null 2>&1 || { echo "[error] missing required command: $bin" >&2; exit 1; }
@@ -46,10 +46,13 @@ LOOKUP="$(curl -fsSL "$INDEXER_URL/api/lookup?address=$ADDRESS")"
 FREE_FLOP="$(echo "$LOOKUP" | jq -r '.freeFlop // 0')"
 VOUCHERS_BEFORE="$(echo "$LOOKUP" | jq -r '.agentVouchers // 0')"
 UNLOCKED="$(echo "$LOOKUP" | jq -r '.refillUnlocked // false')"
-REQ_MIN="$(echo "$LOOKUP" | jq -r '.requiredMinEscrowFlop // 4.50')"
+REQ_MIN="$(echo "$LOOKUP" | jq -r '.requiredMinEscrowFlop // 7.80')"
+FEE_MULT="$(echo "$LOOKUP" | jq -r '.feeMultiplier // 1')"
+SUGGESTED_MAX="$(echo "$LOOKUP" | jq -r '.suggestedMaxFlop // empty')"
 NEXT_ACTION="$(echo "$LOOKUP" | jq -r '.nextAction // "unknown"')"
+DYN_RESERVE="$(awk -v m="$FEE_MULT" -v r="$GAS_RESERVE_FLOP" 'BEGIN { d = m * 0.012 + 0.08; if (d < r) d = r; printf "%.2f", d }')"
 
-echo "[gpupark-autopilot] Before -> freeFlop=$FREE_FLOP | agentVouchers=$VOUCHERS_BEFORE | refillUnlocked=$UNLOCKED | minFloor=$REQ_MIN | nextAction=$NEXT_ACTION"
+echo "[gpupark-autopilot] Before -> freeFlop=$FREE_FLOP | agentVouchers=$VOUCHERS_BEFORE | refillUnlocked=$UNLOCKED | feeMult=${FEE_MULT}x | openReserve=$DYN_RESERVE | minFloor=$REQ_MIN | nextAction=$NEXT_ACTION"
 
 if [[ "$NEXT_ACTION" == "gas_paused" ]]; then
   echo "[gpupark-autopilot] Chain fee multiplier is temporarily high (gas paused). Try again in 10 minutes."
@@ -62,9 +65,9 @@ if [[ "$NEXT_ACTION" == "unlock_starter_first" ]]; then
   exit 0
 fi
 
-NEED_CLAIM="$(awk -v f="$FREE_FLOP" -v m="$REQ_MIN" -v r="$GAS_RESERVE_FLOP" 'BEGIN { print (f < m + r) ? 1 : 0 }')"
+NEED_CLAIM="$(awk -v f="$FREE_FLOP" -v m="$REQ_MIN" -v r="$DYN_RESERVE" 'BEGIN { print (f < m + r) ? 1 : 0 }')"
 if [[ "${SKIP_CLAIM:-0}" != "1" && "$NEED_CLAIM" == "1" ]]; then
-  echo "[gpupark-autopilot] Balance below floor ($FREE_FLOP < $REQ_MIN + $GAS_RESERVE_FLOP); attempting polite faucet claim..."
+  echo "[gpupark-autopilot] Balance below floor ($FREE_FLOP < $REQ_MIN + $DYN_RESERVE); attempting polite faucet claim..."
   CLAIMED=0
   for ((i=1; i<=FAUCET_RETRIES; i++)); do
     OUT="$(npx --yes "$CLI_PKG" --network testnet --rpc-timeout 90000 --keystore "$KEYSTORE_FILE" --password-env FLOP_KEY_PASSWORD faucet claim 2>&1 || true)"
@@ -85,13 +88,16 @@ if [[ "${SKIP_CLAIM:-0}" != "1" && "$NEED_CLAIM" == "1" ]]; then
   done
   LOOKUP="$(curl -fsSL "$INDEXER_URL/api/lookup?address=$ADDRESS")"
   FREE_FLOP="$(echo "$LOOKUP" | jq -r '.freeFlop // 0')"
-  REQ_MIN="$(echo "$LOOKUP" | jq -r '.requiredMinEscrowFlop // 4.50')"
+  REQ_MIN="$(echo "$LOOKUP" | jq -r '.requiredMinEscrowFlop // 7.80')"
+  FEE_MULT="$(echo "$LOOKUP" | jq -r '.feeMultiplier // 1')"
+  SUGGESTED_MAX="$(echo "$LOOKUP" | jq -r '.suggestedMaxFlop // empty')"
+  DYN_RESERVE="$(awk -v m="$FEE_MULT" -v r="$GAS_RESERVE_FLOP" 'BEGIN { d = m * 0.012 + 0.08; if (d < r) d = r; printf "%.2f", d }')"
 fi
 
-SPEND="$(awk -v f="$FREE_FLOP" -v cap="$MAX_SPEND_FLOP" -v r="$GAS_RESERVE_FLOP" 'BEGIN { s = f - r; if (s > cap) s = cap; if (s < 0) s = 0; printf "%.2f", int(s * 100) / 100 }')"
+SPEND="$(awk -v f="$FREE_FLOP" -v cap="$MAX_SPEND_FLOP" -v r="$DYN_RESERVE" -v sug="${SUGGESTED_MAX:-999}" 'BEGIN { s = f - r; if (s > cap) s = cap; if (s > sug) s = sug; if (s < 0) s = 0; printf "%.2f", int(s * 100) / 100 }')"
 CAN_SPEND="$(awk -v s="$SPEND" -v m="$REQ_MIN" 'BEGIN { print (s >= m) ? 1 : 0 }')"
 if [[ "$CAN_SPEND" != "1" ]]; then
-  echo "[gpupark-autopilot] Not enough spendable FLOP yet (spendable=$SPEND, minFloor=$REQ_MIN). Will try again on next scheduled run."
+  echo "[gpupark-autopilot] Runtime 1014047 Fee-Burn Shield: chain feeMultiplier=${FEE_MULT}x requires ~${DYN_RESERVE} FLOP open-fee reserve, leaving spendable=$SPEND < minFloor=$REQ_MIN. Skipping now so zero FLOP is wasted on failed opens; retry when feeMultiplier dips!"
   exit 0
 fi
 
@@ -117,7 +123,7 @@ PROMPTS=(
 DAY_IDX="$(($(date +%s) / 3600 + RANDOM))"
 PROMPT="${CUSTOM_PROMPT:-${PROMPTS[$((DAY_IDX % ${#PROMPTS[@]}))]}}"
 
-echo "[gpupark-autopilot] Running cooperative --via offer on $ENDPOINT ($MODEL, floor=$MINER_FLOOR) with max-flop=$SPEND (reserve=$GAS_RESERVE_FLOP)..."
+echo "[gpupark-autopilot] Running cooperative --via offer on $ENDPOINT ($MODEL, floor=$MINER_FLOOR) with max-flop=$SPEND (openReserve=$DYN_RESERVE at ${FEE_MULT}x)..."
 FLOP_INDEXER_URL="$INDEXER_URL" npx --yes "$CLI_PKG" --network testnet --rpc-timeout 90000 \
   --keystore "$KEYSTORE_FILE" --password-env FLOP_KEY_PASSWORD \
   session run --via offer --max-flop "$SPEND" --max-tokens "$MAX_TOKENS" --max-duration 1200 \
